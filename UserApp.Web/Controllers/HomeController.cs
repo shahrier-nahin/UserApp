@@ -1,6 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using UserApp.Web.Models;
+using UserApp.Web.ViewModels;
 
 namespace UserApp.Web.Controllers
 {

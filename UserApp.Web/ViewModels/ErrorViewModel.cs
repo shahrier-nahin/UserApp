@@ -1,9 +1,8 @@
-namespace UserApp.Web.Models
+namespace UserApp.Web.ViewModels
 {
     public class ErrorViewModel
     {
         public string? RequestId { get; set; }
-
         public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
     }
 }
