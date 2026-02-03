@@ -1,0 +1,82 @@
+﻿@model UsersApp.ViewModels.RegisterViewModel
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}
+
+<div class="container py-5">
+    <div class="row d-flex align-items-stretch justify-content-center">
+        <div class="col-md-6 d-flex flex-column justify-content-center px-5">
+            <div class="mb-5">
+                <h2 class="text-primary fw-bold" style="letter-spacing: 2px;">User Management</h2>
+            </div>
+
+            <div class="mb-4">
+                <p class="text-muted mb-0 small">Start your journey</p>
+                <h4 class="fw-bold">Sign up for The App</h4>
+            </div>
+
+            <form asp-action="Register" method="post" style="max-width: 400px;">
+                <div class="mb-3">
+                    <label class="small text-muted mb-1">E-mail</label>
+                    <div class="input-group">
+                        <input asp-for="Email" class="form-control border-end-0" placeholder="name@example.com" required />
+                        <span class="input-group-text bg-white border-start-0 text-muted">
+                            <i class="bi bi-envelope"></i>
+                        </span>
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="small text-muted mb-1">Password</label>
+                    <div class="input-group">
+                        <input asp-for="Password" class="form-control border-end-0" type="password" placeholder="........" required />
+                        <span class="input-group-text bg-white border-start-0 text-muted">
+                            <i class="bi bi-eye"></i>
+                        </span>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Sign Up</button>
+            </form>
+
+            <div class="mt-5 small">
+                <span class="text-muted">Already have an account?</span>
+                <a asp-action="Login" class="text-decoration-none">Login</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 p-0 d-none d-md-block">
+            <img src="~/images/background.png" class="w-100 h-100" style="object-fit: cover;" alt="Background" />
+        </div>
+    </div>
+</div>
+<style>
+    /* Precise UI matching */
+    body {
+        background-color: #ffffff;
+    }
+
+    .form-control:focus {
+        box-shadow: none;
+        border-color: #dee2e6;
+    }
+
+    .input-group-text {
+        border-color: #dee2e6;
+    }
+
+    .btn-primary {
+        background-color: #0d6efd;
+        border: none;
+        border-radius: 6px;
+    }
+</style>

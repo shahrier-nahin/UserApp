@@ -1,0 +1,100 @@
+﻿@model UsersApp.ViewModels.LoginViewModel
+
+
+@if (TempData["Error"] != null)
+{
+    <div id="errorAlert" class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+
+    <script>
+        setTimeout(function() {
+            var element = document.getElementById("errorAlert");
+            if (element) {
+                element.style.transition = "opacity 0.5s";
+                element.style.opacity = "0";
+                setTimeout(() => element.remove(), 500);
+            }
+        }, 2000);
+    </script>
+}
+
+
+<div class="container py-5">
+    <div class="row d-flex align-items-stretch justify-content-center">
+        <div class="col-md-6 d-flex flex-column justify-content-center px-5">
+            <div class="mb-5">
+                <h2 class="text-primary fw-bold" style="letter-spacing: 2px;">User Management</h2>
+            </div>
+
+            <div class="mb-4">
+                <p class="text-muted mb-0 small">Start your journey</p>
+                <h4 class="fw-bold">Login to The App</h4>
+            </div>
+
+            <form asp-action="Login" method="post" style="max-width: 400px;">
+                <div class="mb-3">
+                    <label class="small text-muted mb-1">E-mail</label>
+                    <div class="input-group">
+                        <input asp-for="Email" class="form-control border-end-0" placeholder="name@example.com" required />
+                        <span class="input-group-text bg-white border-start-0 text-muted">
+                            <i class="bi bi-envelope"></i>
+                        </span>
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="small text-muted mb-1">Password</label>
+                    <div class="input-group">
+                        <input asp-for="Password" class="form-control border-end-0" type="password" placeholder="........" required />
+                        <span class="input-group-text bg-white border-start-0 text-muted">
+                            <i class="bi bi-eye"></i>
+                        </span>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4 form-check">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label small text-muted">Remember me</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Login</button>
+            </form>
+
+            <div class="mt-5 d-flex justify-content-between small" style="max-width: 400px;">
+                <div>
+                    <span class="text-muted">Don't have an account?</span>
+                    <a asp-action="Register" class="text-decoration-none">Sign up</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 p-0 d-none d-md-block">
+            <img src="~/images/background.png" class="w-100 h-100" style="object-fit: cover;" alt="Background" />
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Precise UI matching */
+    body {
+        background-color: #ffffff;
+    }
+
+    .form-control:focus {
+        box-shadow: none;
+        border-color: #dee2e6;
+    }
+
+    .input-group-text {
+        border-color: #dee2e6;
+    }
+
+    .btn-primary {
+        background-color: #0d6efd;
+        border: none;
+        border-radius: 6px;
+    }
+</style>

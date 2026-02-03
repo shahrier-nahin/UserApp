@@ -1,0 +1,109 @@
+﻿@model List<UserApp.Web.Models.Users>
+
+<form method="post">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="btn-group">
+            <button formaction="/Users/Block" class="btn btn-outline-primary px-3 d-flex align-items-center gap-2">
+                <i class="bi bi-lock-fill"></i> Block
+            </button>
+            <button formaction="/Users/Unblock" class="btn btn-outline-primary px-3">
+                <i class="bi bi-unlock-fill"></i>
+            </button>
+            <button formaction="/Users/Delete" class="btn btn-outline-danger px-3">
+                <i class="bi bi-trash3-fill"></i>
+            </button>
+            <button formaction="/Users/DeleteUnverified" class="btn btn-outline-danger px-3" title="Delete Unverified">
+                <i class="bi bi-magic"></i>
+            </button>
+        </div>
+
+        <div style="width: 250px;">
+            <select id="statusFilter" class="form-select text-muted" onchange="filterTable()">
+                <option value="All">ALL</option>
+                <option value="Active">Active</option>
+                <option value="Blocked">Blocked</option>
+                <option value="Unverified">Unverified</option>
+            </select>
+        </div>
+    </div>
+
+    <table class="table table-hover align-middle border-top" id="userTable">
+        <thead class="table-light">
+            <tr>
+                <th style="width: 40px;"><input type="checkbox" class="form-check-input" onclick="toggle(this)" /></th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Last seen</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr class="user-row" data-status="@u.Status">
+                    <td><input type="checkbox" class="form-check-input" name="ids" value="@u.Id" /></td>
+                    <td>
+                        <div class="fw-bold text-dark">@u.UserName</div>
+                        <small class="text-muted">N/A</small>
+                    </td>
+                    <td class="text-muted">@u.Email</td>
+                    <td>
+                        <span class="status-label">@u.Status</span>
+                    </td>
+                    <td class="text-muted">
+                        @if (u.LastLoginTime.HasValue)
+                        {
+                            var diff = DateTime.UtcNow - u.LastLoginTime.Value;
+
+                            if (diff.TotalMinutes < 1)
+                            {
+                                <span>just now</span>
+                            }
+                            else if (diff.TotalHours < 1)
+                            {
+                                <span>@((int)diff.TotalMinutes) minutes ago</span>
+                            }
+                            else if (diff.TotalDays < 1)
+                            {
+                                <span>@((int)diff.TotalHours) hours ago</span>
+                            }
+                            else
+                            {
+                                <span>@((int)diff.TotalDays) days ago</span>
+                            }
+                        }
+                        else
+
+                        {
+                            <span>Never</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</form>
+
+<script>
+    // Select All Toggle
+    function toggle(source) {
+        document.querySelectorAll('input[name="ids"]')
+            .forEach(cb => cb.checked = source.checked);
+    }
+
+    // Client-side Filter Logic
+    function filterTable() {
+        const filterValue = document.getElementById("statusFilter").value;
+        const rows = document.querySelectorAll(".user-row");
+
+        rows.forEach(row => {
+            const status = row.getAttribute("data-status");
+            if (filterValue === "All" || status === filterValue) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+</script>
+

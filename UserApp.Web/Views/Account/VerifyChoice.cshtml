@@ -1,0 +1,34 @@
+﻿@model string
+
+<div class="container py-5" style="max-width: 400px;">
+    <h2 class="text-primary fw-bold mb-4" style="letter-spacing: 2px;">THE APP</h2>
+
+    <h4 class="fw-bold">Email Verification</h4>
+    <p class="text-muted small">
+        You can verify your account now or skip verification.
+    </p>
+
+    <form method="post" action="/Account/Verify" class="mb-2">
+        <input type="hidden" name="userId" value="@Model" />
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Verify</button>
+    </form>
+
+    <form method="post" action="/Account/SkipVerification">
+        <input type="hidden" name="userId" value="@Model" />
+        <button type="submit" class="btn btn-outline-secondary w-100 py-2 fw-bold">Skip</button>
+    </form>
+</div>
+
+<style>
+    .btn-primary {
+        background-color: #0d6efd;
+        border: none;
+        border-radius: 6px;
+    }
+
+    .btn-outline-secondary {
+        border-radius: 6px;
+        border-color: #dee2e6;
+        color: #6c757d;
+    }
+</style>

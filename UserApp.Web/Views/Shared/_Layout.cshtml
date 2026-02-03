@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - UserApp</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/UserApp.Web.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-3 mb-4">
+            <div class="container">
+                <a class="navbar-brand text-primary fw-bold" href="/" style="letter-spacing: 1.5px;">
+                    USER APP
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        @if (!User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link fw-bold px-3" href="/Account/Login">Login</a>
+                            </li>
+                            <li class="nav-item mt-2 mt-lg-0">
+                                <a class="btn btn-primary px-4 fw-bold" href="/Account/Register">Sign Up</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item me-lg-3 mb-2 mb-lg-0">
+                                <span class="text-muted small">Hello, @User.Identity.Name</span>
+                            </li>
+                            <li class="nav-item">
+                                <form method="post" action="/Account/Logout" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm px-3">Logout</button>
+                                </form>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <style>
+            .navbar-brand {
+                font-size: 1.25rem;
+            }
+
+            .nav-link:hover {
+                color: #0d6efd !important;
+            }
+
+            .btn-primary {
+                background-color: #0d6efd;
+                border-radius: 6px;
+                border: none;
+            }
+            /* Mobile adjustment for centered items when collapsed */
+            @@media (max-width: 991.98px) {
+                .navbar-nav {
+                    padding-top: 1rem;
+                    text-align: center;
+                }
+
+                .nav-item {
+                    width: 100%;
+                }
+            }
+        </style>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - UserApp.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
